@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset='utf-8'><title>KurdaBoard Diagnose</title>
+<style>
+body{font-family:monospace;padding:20px;background:#f0f0f0}
+.ok{color:green;font-weight:bold}
+.fail{color:red;font-weight:bold}
+.info{color:blue}
+pre{background:#fff;padding:10px;border-radius:4px;overflow:auto}
+</style>
+</head>
+<body>
+<h2>KurdaBoard — Diagnose</h2>
+<div id='results'></div>
+<script>
+const r = document.getElementById('results');
+const log = (msg, ok) => {
+  const d = document.createElement('div');
+  d.innerHTML = (ok === true ? '<span class=ok>OK</span>' : ok === false ? '<span class=fail>FAIL</span>' : '<span class=info>INFO</span>') + ' ' + msg;
+  r.appendChild(d);
+};
+
+log('Diagnose gestartet', null);
+log('Browser: ' + navigator.userAgent.substring(0, 80), null);
+log('IndexedDB verfügbar: ' + !!window.indexedDB, !!window.indexedDB);
+log('ServiceWorker verfügbar: ' + ('serviceWorker' in navigator), null);
+log('crypto.randomUUID: ' + !!(crypto && crypto.randomUUID), null);
+
+// Test app.js laden
+fetch('app.js')
+  .then(r => {
+    log('app.js HTTP Status: ' + r.status, r.ok);
+    return r.text();
+  })
+  .then(text => {
+    log('app.js Groesse: ' + text.length + ' Zeichen', text.length > 50000);
+    const hasBoot = text.includes('async function boot');
+    const hasStrict = text.includes("'use strict'");
+    log('boot() in app.js: ' + hasBoot, hasBoot);
+    log("'use strict' in app.js: " + hasStrict, hasStrict);
+  })
+  .catch(e => log('app.js Ladefehler: ' + e.message, false));
+
+// Test IndexedDB
+try {
+  const req = indexedDB.open('test-diagnose', 1);
+  req.onsuccess = () => { log('IndexedDB Test: Schreiben OK', true); req.result.close(); indexedDB.deleteDatabase('test-diagnose'); };
+  req.onerror = e => log('IndexedDB Test FEHLER: ' + e.target.error, false);
+} catch(e) { log('IndexedDB Exception: ' + e.message, false); }
+
+// Check Service Workers
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then(regs => {
+    log('Aktive Service Workers: ' + regs.length, null);
+    regs.forEach((r, i) => log('  SW ' + (i+1) + ': ' + r.scope, null));
+  });
+}
+</script>
+</body>
+</html>

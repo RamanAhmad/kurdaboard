@@ -1,0 +1,35 @@
+{
+  "name": "KurdaBoard",
+  "short_name": "KurdaBoard",
+  "description": "Offline-first Kanban & project workspace — no server, no login",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b55cf",
+  "theme_color": "#0b55cf",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "New Task",
+      "short_name": "New Task",
+      "description": "Create a new task",
+      "url": "./index.html"
+    }
+  ],
+  "id": "kurdaboard",
+  "version": "5.1.0",
+  "lang": "de",
+  "dir": "ltr"
+}
