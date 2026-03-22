@@ -5,6 +5,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![No Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen.svg)]()
 [![PWA Ready](https://img.shields.io/badge/PWA-ready-orange.svg)]()
+[![Live Demo](https://img.shields.io/badge/demo-live-success.svg)](https://RamanAhmad.github.io/kurdaboard)
+
+**[→ Live Demo](https://RamanAhmad.github.io/kurdaboard)**
 
 ---
 
